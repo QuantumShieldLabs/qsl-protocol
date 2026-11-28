@@ -7,7 +7,7 @@ QSL is working toward a usable private messenger backed by explicit protocol and
 | Safe local state | Durable vault operations, bounded secret lifetime and truthful recovery | Actual-caller failure/recovery tests and platform review |
 | Identity and devices | Authenticated contact/device authority and explicit recovery | Accepted interfaces and meaningful multi-device behavior |
 | Messaging engine | Bounded delivery, duplicate handling and exact retry | Integrated caller, fairness, persistence and negative-path evidence |
-| Private transport | Minimize exposed routing/activity metadata with honest limits | Reviewed transport design and traffic evidence |
+| Private transport | Reduce what observers can infer using the planned Katzenpost/Pigeonhole transport | Two independent clients exchange synthetic messages, recover from interruptions and distinguish storage from device confirmation. Privacy evaluation follows. |
 | Desktop messaging | Connect, verify, exchange text and recover through the application | Real application acceptance and truthful delivery states |
 | Files | Complete file delivery with bounded storage and concurrency | Full failure, restart, publication and integration workloads |
 | Release qualification | Support the exact platform and security claims made | Required independent review, CI, packaging and operational evidence |

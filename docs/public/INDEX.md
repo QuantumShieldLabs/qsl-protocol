@@ -2,7 +2,7 @@
 
 QSL publishes specifications, tests, analysis and known limits for review. The project remains research-stage, not independently audited and not production-ready.
 
-For the current direction and clearly separated development results, read the [November 2026 project update](PROJECT_STATUS_2026-11.md).
+Read the [current maintainer update](https://quantumshieldlabs.org/progress/) for development results and public source revisions. The [delivery-receipt note](https://quantumshieldlabs.org/technology/delivery-receipts/) explains the planned Katzenpost/Pigeonhole experiment. The [November 12 report](PROJECT_STATUS_2026-11.md) records the earlier milestone.
 
 ## Read the evidence in context
 

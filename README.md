@@ -7,13 +7,13 @@ QSL explores hybrid message-key derivation, sparse post-quantum key agreement an
 > [!WARNING]
 > Research stage. Not independently audited or production-ready. Do not use QSL for safety-critical communications.
 
-## November 2026: the vault, then real QSL/KP
+## The vault and the planned transport experiment
 
-We’re building toward **QuantumShield Chat**: QSL end-to-end encryption with a locally controlled vault and planned **Katzenpost (KP)** transport. KP is the lead integration candidate, not a completed integration or a partnership announcement.
+QSL aims to minimize what an adversary can learn about a conversation. Our proposed messenger combines hybrid post-quantum content encryption with **Katzenpost/Pigeonhole (KP)**. Katzenpost mixes traffic to make timing harder to correlate. Pigeonhole stores encrypted messages for the recipient to retrieve through the mixnet.
 
-Focused development checks have covered encrypted private storage, send-and-reopen behavior, tamper refusal, sensitive-output redaction and a guarded unreadable-vault deletion path. The complete vault still needs composition, broader validation and required review. After the vault and necessary application prerequisites, the next integration proof is encrypted exchange between two QSL instances through real KP, including confirmation, restart, retry and failure behavior.
+In focused Linux development tests reported on November 27, a separate process could recover a completed first identity save or recognize an unfinished one after the original process stopped. Full vault qualification remains open. Once the vault and application prerequisites are ready, the plan is to connect two independent QSL clients over KP and measure storage, device confirmation, retries and restart behavior. The combined application's privacy properties still need separate evaluation.
 
-These are maintainer-reported development results, separate from the source on the public default branches. See the [dated project status](docs/public/PROJECT_STATUS_2026-11.md) for the boundaries and [the app preview](https://quantumshieldlabs.org/preview) for the intended experience. The preview is synthetic; ordinary desktop messaging remains unfinished.
+The [maintainer update](https://quantumshieldlabs.org/progress/#november-update) identifies what was tested and which public revisions a reviewer can inspect. The [delivery-receipt note](https://quantumshieldlabs.org/technology/delivery-receipts/) explains what a sender might learn. The [November 12 report](docs/public/PROJECT_STATUS_2026-11.md) preserves the earlier milestone.
 
 ## Choose a starting point
 
@@ -25,6 +25,8 @@ These are maintainer-reported development results, separate from the source on t
 | Review expected behavior | [Suite-2 conformance inputs](inputs/suite2/) |
 | Contribute | [Contribution guide](CONTRIBUTING.md) |
 | Report a sensitive finding | [Security policy](SECURITY.md) |
+
+For a first review, open the [hybrid message-key vector](inputs/suite2/vectors/qshield_suite2_mk_hybrid_vectors_v1.json). Start at `S2-MK-ACCEPT-0001` and follow its `spec_refs`. The same file has two cases where changing a chain-key input should produce `REJECT_S2_MK_MISMATCH`.
 
 ## Design at a glance
 
@@ -49,6 +51,8 @@ Research lineage: the drafts use *Sparse Continuous Key Agreement (SCKA)*, a ter
 The repository publishes vectors, negative-path tests and bounded formal/model work. The [release-readiness map](docs/public/RELEASE_READINESS_EVIDENCE_MAP.md) records their scope and gaps; [traceability](TRACEABILITY.md) connects requirements to artifacts.
 
 Read evidence against its named revision, configuration and assumptions. A passing test or bounded symbolic result does not establish computational composition, implementation equivalence, side-channel freedom or production safety. Historical reports are retained with their original scope.
+
+The [v0.2.1-draft release entry](https://github.com/QuantumShieldLabs/qsl-protocol/releases/tag/v0.2.1-draft) records a January 2026 documentation update. Use the [current status](https://quantumshieldlabs.org/progress/) for subsequent research progress.
 
 The desktop prototype has a separate feature status. A core-library or CLI experiment is not evidence that the desktop can perform the same operation. See [qsl-desktop](https://github.com/QuantumShieldLabs/qsl-desktop).
 

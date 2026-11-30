@@ -7,6 +7,8 @@ QSL explores hybrid message-key derivation, sparse post-quantum key agreement an
 > [!WARNING]
 > Research stage. Not independently audited or production-ready. Do not use QSL for safety-critical communications.
 
+Read the [technical whitepaper](docs/public/whitepaper/v1.0.0/whitepaper.md) for a worked Suite-2 message key, a byte-verified CLI trial and the proposed Katzenpost/Pigeonhole transport. The [claim-to-evidence register](docs/public/whitepaper/v1.0.0/claim-to-evidence.md) links each conclusion to its evidence and limits.
+
 ## The vault and the planned transport experiment
 
 QSL aims to minimize what an adversary can learn about a conversation. Our proposed messenger combines hybrid post-quantum content encryption with **Katzenpost/Pigeonhole (KP)**. Katzenpost mixes traffic to make timing harder to correlate. Pigeonhole stores encrypted messages for the recipient to retrieve through the mixnet.

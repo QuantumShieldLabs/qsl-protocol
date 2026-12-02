@@ -10,7 +10,7 @@ For QSL's public design names and their technical boundaries, see the [QSL vocab
 
 | Question | Evidence route | Limit |
 |---|---|---|
-| Where can I trace a claim to the underlying work? | [Technical whitepaper](whitepaper/v1.0.0/whitepaper.md) and [claim-to-evidence register](whitepaper/v1.0.0/claim-to-evidence.md) | Public technical edition, with dated component and test revisions. |
+| Where can I trace a claim to the underlying work? | [Technical whitepaper](whitepaper/v1.0.1/whitepaper.md) and [claim-to-evidence register](whitepaper/v1.0.1/claim-to-evidence.md) | Public technical edition, with dated component and test revisions. |
 | What does the protocol specify? | [Canonical documents](../canonical/) | Draft normative text is not implementation evidence. |
 | What behavior do vectors cover? | [Suite-2 inputs](../../inputs/suite2/) | A defined category is not evidence that every case executed. |
 | Which claims have supporting artifacts? | [Release-readiness evidence map](RELEASE_READINESS_EVIDENCE_MAP.md) | Check the named revision, assumptions and outstanding gaps. |

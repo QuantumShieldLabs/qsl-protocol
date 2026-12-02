@@ -46098,3 +46098,11 @@ Goals: G4
 **IDS.** Derived at this edit on DECLARING forms (`^## D-nnnn( |$)`; the ledger row `^| nnn |`) over main (bare-resolved `851957b7`), the three open qsl-protocol PR heads (#1850 `bc4b14fa`, #1828 `e29a07df`, #1825 `a4b172bc`), the operator tree and the lanes tree. Positive controls D-1447 / row 576: 1 / 1 on main. Negative controls D-1999 / row 999: 0 on every arm. D-1448 and rows 577-589: 0 on every arm. The other five repositories, queried by their remote names, have 0 open PRs.
 
 **CLAIM BOUNDARY.** Records only: n=0 product bytes, n=0 test bytes, n=0 product builds or tests run by this rider (the watcher check is apparatus, offline, mode=TEST, under a fake gh); nothing merged; no `.github` byte. The rows record the Director's misses as their sources state them; no statement here is a new runtime measurement. Synthetic passes establish nothing about production or the real relay.
+
+## Dalek provider update for RUSTSEC-2026-0620 (2026-12-02)
+
+Upgrade the Ed25519 and X25519 providers together so both use patched
+curve25519-dalek 5.1.0. Desktop consumes the same provider repair on its
+existing engine line at `f472a072344fc59597fd9ff75d74277c2a367600`.
+The reference actor imports its ML-DSA provider's own signing traits.
+The workspace and fuzz locks also select the non-yanked pin-project-lite 0.2.19.

@@ -1803,3 +1803,10 @@ NA-0056 (public demo/client v1): apps/qsl-tui + scripts/demo + DOC-TST-RELAY-TUI
   adds real-relay refusal, pending/session preservation, metadata/legacy/corruption
   and original-conversation message regressions. No collision recovery, new wire,
   cryptography or storage format is introduced; see the independent guard decision.
+
+- 2026-12-02, Goals G2 and G5. RUSTSEC-2026-0620 affects the curve
+  implementation shared by the reference engine's Ed25519 and X25519 providers.
+  `tools/refimpl/quantumshield_refimpl/tests/dalek_provider_vectors.rs` checks
+  the engine against RFC 8032 §7.1 test 1 and RFC 7748 §6.1, including both
+  directions of agreement. Provider versions are recorded in the workspace
+  and fuzz lockfiles. See the Dalek provider update in DECISIONS.md.

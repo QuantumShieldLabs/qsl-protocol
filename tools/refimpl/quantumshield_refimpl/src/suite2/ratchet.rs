@@ -3679,6 +3679,11 @@ mod tests {
             reason: "test stub LowOrderPubDh delegating to the real X25519; the guard under test lives in its callers",
         },
         AllowedUnguardedDh {
+            file: "tools/refimpl/quantumshield_refimpl/tests/dalek_provider_vectors.rs",
+            function: "x25519_matches_rfc7748_section_6_1_in_both_directions",
+            reason: "RFC 7748 fixed test keys; both DH outputs must equal the published nonzero shared secret",
+        },
+        AllowedUnguardedDh {
             file: "tools/refimpl/quantumshield_refimpl/tests/suite2_combined_boundary.rs",
             function: "establish_pair",
             reason: "test scaffolding: establishment secret for a matched pair",
@@ -3714,6 +3719,10 @@ mod tests {
         (
             "tools/refimpl/quantumshield_refimpl/src/suite2/ratchet.rs",
             7,
+        ),
+        (
+            "tools/refimpl/quantumshield_refimpl/tests/dalek_provider_vectors.rs",
+            2,
         ),
         (
             "tools/refimpl/quantumshield_refimpl/tests/suite2_combined_boundary.rs",

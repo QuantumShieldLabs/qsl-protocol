@@ -7,7 +7,7 @@ QSL explores hybrid message-key derivation, sparse post-quantum key agreement an
 > [!WARNING]
 > Research stage. Not independently audited or production-ready. Do not use QSL for safety-critical communications.
 
-Read the [technical whitepaper](docs/public/whitepaper/v1.0.0/whitepaper.md) for a worked Suite-2 message key, a byte-verified CLI trial and the proposed Katzenpost/Pigeonhole transport. The [claim-to-evidence register](docs/public/whitepaper/v1.0.0/claim-to-evidence.md) links each conclusion to its evidence and limits.
+Read the [technical whitepaper](docs/public/whitepaper/v1.0.1/whitepaper.md) for a worked Suite-2 message key, a byte-verified CLI trial and the proposed Katzenpost/Pigeonhole transport. The [claim-to-evidence register](docs/public/whitepaper/v1.0.1/claim-to-evidence.md) links each conclusion to its evidence and limits.
 
 ## The vault and the planned transport experiment
 

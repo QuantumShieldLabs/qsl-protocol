@@ -12,8 +12,8 @@ ml-kem = { version = "0.2.1", features = ["deterministic"] }
 ml-dsa = { version = "0.0.4" }
 
 # Classical
-x25519-dalek = { version = "2", features = ["static_secrets"] }
-ed25519-dalek = { version = "2", features = ["rand_core"] }
+x25519-dalek = { version = "3", features = ["static_secrets"] }
+ed25519-dalek = { version = "3", features = ["rand_core"] }
 
 # Utilities
 rand_chacha = "0.3"

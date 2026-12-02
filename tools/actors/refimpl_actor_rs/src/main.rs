@@ -14,7 +14,7 @@ use ed25519_dalek::{Signer as _, SigningKey};
 
 use x25519_dalek::{PublicKey as X25519PublicKey, StaticSecret};
 
-use ml_dsa::signature::Verifier as _;
+use ml_dsa::signature::{Signer as _, Verifier as _};
 use ml_dsa::KeyGen as _;
 use ml_dsa::{MlDsa65, Signature as MlDsaSig, SigningKey as MlDsaSk, VerifyingKey as MlDsaVk};
 

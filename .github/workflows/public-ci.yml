@@ -9,8 +9,8 @@ name: public-ci
 on:
   push:
     branches: [ "main" ]
-  # The native PR check runs under GitHub's ordinary fork protections. A
-  # trusted workflow rule must anchor the workflow definition for merge.
+  # GitHub loads the workflow from the proposed merge. Before merging, review
+  # the workflow, gate helpers and check results for the final PR head and base.
   pull_request:
   workflow_dispatch:
     inputs:

@@ -1,12 +1,7 @@
-# DEPRECATED — CHAT_STARTER.md
+# Chat starter (archived)
 
-This file is deprecated and retained only as a compatibility stub.
+This page preserves the original address of the chat starter.
 
-Use instead:
-- `START_HERE.md`
-- `docs/INDEX.md`
-- `NEXT_ACTIONS.md` (active work queue)
-
-Historical note:
-- This file previously included starter workflow content.
-- That content is historical and non-operative.
+- [Start here](START_HERE.md) to choose a reading path.
+- [Browse the documentation](docs/INDEX.md) by subject.
+- [Look up a task in the queue history](NEXT_ACTIONS.md) by its NA identifier.

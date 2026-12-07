@@ -110,7 +110,7 @@ This file governs automated assistants (including Codex) operating on this repos
 2. PROJECT_CHARTER.md
 3. DECISIONS.md
 4. TRACEABILITY.md
-5. CHECKLIST_PROTOCOL_CHANGE.md (when relevant)
+5. [Protocol change checklist](docs/CHECKLIST_PROTOCOL_CHANGE.md) (when relevant)
 6. docs/ops/IMPROVEMENT_LEDGER.md (DOC-OPS-007)
 
 ## Improvement ledger discipline (mandatory)

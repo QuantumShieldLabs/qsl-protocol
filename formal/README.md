@@ -20,7 +20,7 @@ Rationale:
 - deterministic execution and stable outputs
 - fail-closed by construction (any property violation aborts the job)
 
-This is an intentionally conservative first step that does **not** preclude adopting ProVerif and/or Tamarin later (see FORMAL_VERIFICATION_PLAN.md). It exists to ensure G4 has an executable gate immediately.
+This is an intentionally conservative first step that does **not** preclude adopting ProVerif and/or Tamarin later (see the [formal verification plan](../docs/test/FORMAL_VERIFICATION_PLAN.md)). It exists to ensure G4 has an executable gate immediately.
 
 **Update (NA-0627 / ENG-0028, D-1249): ProVerif 2.05 is now the selected cryptographic-model tool**, and a model of the Suite-2 DH+PQ composition lives in `formal/proverif/` (§8 below). The bounded Python explorers below are **not** superseded: they remain the fast, always-on regression guard for control-plane *logic*. ProVerif is the layer above, reasoning about secrecy and authentication against an active adversary — the properties the explorers explicitly do not cover (§5).
 

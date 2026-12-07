@@ -15,7 +15,7 @@ External review, negative tests, conformance gaps and independent implementation
 
 ## Prepare a focused change
 
-Keep one coherent outcome per PR. Explain the problem, resulting behavior, validation and remaining limits. Preserve accepted technical requirements and historical evidence. Protocol or persisted-format changes need their affected vectors, traceability and independent review.
+Keep one coherent outcome per PR. Explain the problem, resulting behavior, validation and remaining limits. Preserve accepted technical requirements and historical evidence. Follow the [protocol change checklist](docs/CHECKLIST_PROTOCOL_CHANGE.md) for protocol or persisted-format changes, including affected vectors, traceability and independent review.
 
 Use synthetic data. Remove credentials, private endpoints and sensitive material from logs, fixtures and screenshots. Do not reduce tests, bypass a scanner or change a baseline to make a check pass.
 

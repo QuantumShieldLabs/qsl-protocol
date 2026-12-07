@@ -27,7 +27,7 @@ THRESHOLD_DAYS = 45
 # Living strategic docs that SHOULD track main. Add here when a new living strategic doc is created.
 LIVING_DOCS = [
     "ROADMAP.md",
-    "FORMAL_VERIFICATION_PLAN.md",
+    "docs/test/FORMAL_VERIFICATION_PLAN.md",
     "docs/program/DOC-PROG-001_Goal_to_Release_Roadmap_v0.1.0_DRAFT.md",
     "docs/public/INDEX.md",
     "docs/public/PROGRESS.md",

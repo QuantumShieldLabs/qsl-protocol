@@ -1,21 +1,17 @@
 # QSL Protocol
 
-**Specifications, vectors and Rust implementations for research into post-quantum messaging.**
-
-QSL explores hybrid message-key derivation, sparse post-quantum key agreement and explicit failure/recovery behavior. This repository contains the protocol drafts, conformance inputs, reference implementation and `qsc` client core used by the desktop prototype.
+This repository contains the QSL protocol drafts, conformance vectors and Rust implementations used to study hybrid post-quantum messaging.
 
 > [!WARNING]
 > Research stage. Not independently audited or production-ready. Do not use QSL for safety-critical communications.
 
-Read the [technical whitepaper](docs/public/whitepaper/v1.0.1/whitepaper.md) for a worked Suite-2 message key, a byte-verified CLI trial and the proposed Katzenpost/Pigeonhole transport. The [claim-to-evidence register](docs/public/whitepaper/v1.0.1/claim-to-evidence.md) links each conclusion to its evidence and limits.
+[Read the whitepaper](docs/public/whitepaper/v1.0.1/whitepaper.md) · [Inspect a worked test vector](inputs/suite2/vectors/qshield_suite2_mk_hybrid_vectors_v1.json) · [Follow development](https://quantumshieldlabs.org/progress/roadmap/)
 
-## The vault and the planned transport experiment
+## Current work
 
-QSL aims to minimize what an adversary can learn about a conversation. Our proposed messenger combines hybrid post-quantum content encryption with **Katzenpost/Pigeonhole (KP)**. Katzenpost mixes traffic to make timing harder to correlate. Pigeonhole stores encrypted messages for the recipient to retrieve through the mixnet.
+QSL is testing how its encrypted vault recovers from interrupted saves and installations. On December 6, the maintainers reported seven focused recovery cases passing on both standard and instrumented Linux builds. Whole-vault qualification and recovery through the installed desktop app remain open. [December 6 engineering entry](https://quantumshieldlabs.org/progress/roadmap/#day-2026-12-06)
 
-In focused Linux development tests reported on November 27, a separate process could recover a completed first identity save or recognize an unfinished one after the original process stopped. Full vault qualification remains open. Once the vault and application prerequisites are ready, the plan is to connect two independent QSL clients over KP and measure storage, device confirmation, retries and restart behavior. The combined application's privacy properties still need separate evaluation.
-
-The [maintainer update](https://quantumshieldlabs.org/progress/#november-update) identifies what was tested and which public revisions a reviewer can inspect. The [delivery-receipt note](https://quantumshieldlabs.org/technology/delivery-receipts/) explains what a sender might learn. The [November 12 report](docs/public/PROJECT_STATUS_2026-11.md) preserves the earlier milestone.
+Once the vault, identity, session and durable-queue prerequisites are ready, the planned experiment will connect two independent QSL clients over Katzenpost and Pigeonhole. It will measure storage, device confirmation, retries and restart behavior. The combined application’s privacy properties require separate evaluation. [Technical roadmap](ROADMAP.md) · [Delivery-receipt research](https://quantumshieldlabs.org/technology/delivery-receipts/)
 
 ## Choose a starting point
 
@@ -50,7 +46,7 @@ Research lineage: the drafts use *Sparse Continuous Key Agreement (SCKA)*, a ter
 
 ## Evidence and maturity
 
-The repository publishes vectors, negative-path tests and bounded formal/model work. The [release-readiness map](docs/public/RELEASE_READINESS_EVIDENCE_MAP.md) records their scope and gaps; [traceability](TRACEABILITY.md) connects requirements to artifacts.
+The repository publishes vectors, negative-path tests and bounded formal/model work. The whitepaper’s [claim-to-evidence register](docs/public/whitepaper/v1.0.1/claim-to-evidence.md) connects its worked message key, historical CLI trial and transport proposal to their respective sources. The [release-readiness map](docs/public/RELEASE_READINESS_EVIDENCE_MAP.md) records their scope and gaps; [traceability](TRACEABILITY.md) connects requirements to artifacts.
 
 Read evidence against its named revision, configuration and assumptions. A passing test or bounded symbolic result does not establish computational composition, implementation equivalence, side-channel freedom or production safety. Historical reports are retained with their original scope.
 

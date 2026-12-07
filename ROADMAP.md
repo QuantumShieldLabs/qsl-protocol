@@ -2,6 +2,8 @@
 
 QSL is working toward a usable private messenger backed by explicit protocol and implementation evidence. This public roadmap describes work areas; it is not a launch queue, delivery-date promise or statement that a milestone is complete.
 
+The first two-client Katzenpost/Pigeonhole experiment depends on vault recovery, identity and session ownership, and durable queues that can retry after a restart. Desktop integration, file transfer and release qualification follow at their own milestones. The [technical roadmap and engineering journal](https://quantumshieldlabs.org/progress/roadmap/) describe each milestone and its evidence.
+
 | Work area | Intended outcome | Evidence needed |
 |---|---|---|
 | Safe local state | Durable vault operations, bounded secret lifetime and truthful recovery | Actual-caller failure/recovery tests and platform review |

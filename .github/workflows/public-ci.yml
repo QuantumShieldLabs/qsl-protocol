@@ -40,14 +40,20 @@ jobs:
     steps:
       # The PR merge tree is input to the review. Only execute helpers from the
       # protected default branch. Pin its event SHA when it is the PR base.
-      - name: Checkout gate code
+      - name: Checkout default-branch gate for PR
+        if: github.event_name == 'pull_request'
         uses: actions/checkout@v5
         with:
           ref: >-
-            ${{ github.event_name != 'pull_request' && github.sha ||
-                (github.event.pull_request.base.ref == github.event.repository.default_branch &&
-                 github.event.pull_request.base.sha) ||
-                format('refs/heads/{0}', github.event.repository.default_branch) }}
+            ${{ github.event.pull_request.base.ref == github.event.repository.default_branch &&
+                github.event.pull_request.base.sha || format('refs/heads/{0}', github.event.repository.default_branch) }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Checkout event revision for push or dispatch
+        if: github.event_name != 'pull_request'
+        uses: actions/checkout@v5
+        with:
           fetch-depth: 0
           persist-credentials: false
 
@@ -115,13 +121,31 @@ jobs:
     needs: classify
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout classified gate revision
-        if: needs.classify.result == 'success'
+      - name: Checkout default-branch gate for PR
+        if: github.event_name == 'pull_request'
         uses: actions/checkout@v5
         with:
-          ref: ${{ needs.classify.outputs.gate_sha }}
+          ref: >-
+            ${{ github.event.pull_request.base.ref == github.event.repository.default_branch &&
+                github.event.pull_request.base.sha || format('refs/heads/{0}', github.event.repository.default_branch) }}
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Checkout event revision for push or dispatch
+        if: github.event_name != 'pull_request'
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Require the gate revision used for classification
+        shell: bash
+        env:
+          CLASSIFIED_SHA: ${{ needs.classify.outputs.gate_sha }}
+        run: |
+          set -euo pipefail
+          current_sha=$(git rev-parse --verify HEAD)
+          [[ "$current_sha" == "$CLASSIFIED_SHA" ]]
 
       - id: self_repair_bootstrap
         name: Detect sanctioned self-repair bootstrap PR
@@ -235,13 +259,31 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout classified gate revision
-        if: needs.classify.result == 'success'
+      - name: Checkout default-branch gate for PR
+        if: github.event_name == 'pull_request'
         uses: actions/checkout@v5
         with:
-          ref: ${{ needs.classify.outputs.gate_sha }}
+          ref: >-
+            ${{ github.event.pull_request.base.ref == github.event.repository.default_branch &&
+                github.event.pull_request.base.sha || format('refs/heads/{0}', github.event.repository.default_branch) }}
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Checkout event revision for push or dispatch
+        if: github.event_name != 'pull_request'
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Require the gate revision used for classification
+        shell: bash
+        env:
+          CLASSIFIED_SHA: ${{ needs.classify.outputs.gate_sha }}
+        run: |
+          set -euo pipefail
+          current_sha=$(git rev-parse --verify HEAD)
+          [[ "$current_sha" == "$CLASSIFIED_SHA" ]]
 
       - id: self_repair_bootstrap
         name: Detect sanctioned self-repair bootstrap PR

@@ -593,6 +593,10 @@ def normalize_repo_path(path: str) -> str | None:
 
 
 def resolve_repo_target(source_path: str, target: str) -> str | None:
+    # Strip fragments at the caller before decoding: %23 names a literal '#'.
+    target = urllib.parse.unquote(target)
+    if "\x00" in target:
+        return None
     if target.startswith("/"):
         return normalize_repo_path(target.lstrip("/"))
     joined = str(PurePosixPath(source_path).parent / target)

@@ -4,6 +4,8 @@ QSL publishes specifications, tests, analysis and known limits for review. The p
 
 Read the [current maintainer update](https://quantumshieldlabs.org/progress/) for development results and public source revisions. The [delivery-receipt note](https://quantumshieldlabs.org/technology/delivery-receipts/) explains the planned Katzenpost/Pigeonhole experiment. The [November 12 report](PROJECT_STATUS_2026-11.md) records the earlier milestone.
 
+[Verify a checkout or release](#verify-a-checkout-or-release) · [Browse dated reviews](#find-a-review-by-date) · [Look up a decision](#trace-a-task-to-its-evidence)
+
 ## Read the evidence in context
 
 For QSL's public design names and their technical boundaries, see the [QSL vocabulary guide](QSL_VOCABULARY.md).
@@ -19,6 +21,47 @@ For QSL's public design names and their technical boundaries, see the [QSL vocab
 | How did published evidence develop? | [Progress archive](PROGRESS.md) | Dated entries describe historical states. |
 | What do the demonstrations establish? | [Demo acceptance criteria](../demo/DEMO_ACCEPTANCE_CRITERIA.md) | Synthetic experiments are not deployment qualification. |
 | What is the service boundary? | [Relay and attachment service plan](QSL_SERVER_ATTACHMENTS_PRODUCTION_BOUNDARY_PLAN.md) | A plan does not establish production readiness. |
+
+## Verify a checkout or release
+
+[Verify a checkout](PROVENANCE.md) by tracing its commit to repository history and CI. [Verify a release](SIGNED_RELEASES_RUNBOOK.md#3-consumer-verification-steps) using its signed tag and checksums. The [v0.2.1-draft release notes](https://github.com/QuantumShieldLabs/qsl-protocol/releases/tag/v0.2.1-draft) describe a January 2026 documentation update.
+
+## Find a review by date
+
+The [audit collection](../audit/) contains review plans, intake reports and follow-up assessments. The [September 2026 review archive](../audits/2026-09-03/README.md) groups dated reports on the protocol, desktop and relay with their recommendations. Read each report against the revision and scope it names.
+
+**April 9, 2026 intake reports**
+
+- [Protocol security review](../audit/incoming/2026-04-09_security_batch/QuantumShieldLabs%20_%20qsl-protocol%20%E2%80%94%20Security%20Audit.md)
+- [Key transparency verifier](../audit/incoming/2026-04-09_security_batch/KT%20Verifier%20Implementation%20Review%20%E2%80%94%20Audit%20Report.md)
+- [ML-DSA-65 timing](../audit/incoming/2026-04-09_security_batch/ML-DSA-65%20Timing%20Oracle%20Profiling%20%E2%80%94%20Audit%20Report.md)
+- [Post-quantum KEM decapsulation](../audit/incoming/2026-04-09_security_batch/PQ%20KEM%20Decapsulation%20Failure%20Handling%20%E2%80%94%20Audit%20Report.md)
+- [Handshake transcript binding](../audit/incoming/2026-04-09_security_batch/Handshake%20Transcript%20Binding%20Completeness%20%E2%80%94%20Audit%20Report%20%28Follow-Up%20%234%29.md)
+- [Nonce uniqueness](../audit/incoming/2026-04-09_security_batch/Audit%20%235%20%E2%80%94%20Nonce%20Uniqueness%20Regression%20Fuzzing.md)
+- [Parser fuzzing](../audit/incoming/2026-04-09_security_batch/Audit%20%236%20%E2%80%94%20Parser%20Fuzzing.md)
+- [Vault file format](../audit/incoming/2026-04-09_security_batch/Audit%20%237%20%E2%80%94%20Vault%20File%20Format%20Adversarial%20Testing.md)
+
+## Trace a task to its evidence
+
+Use a task ID to connect its scope in [NEXT_ACTIONS.md](../../NEXT_ACTIONS.md), its decision in [DECISIONS.md](../../DECISIONS.md) and its recorded checks in [TRACEABILITY.md](../../TRACEABILITY.md). When GitHub abbreviates a large file, search all three from the root of a local checkout.
+
+| Task | Decision and evidence |
+|---|---|
+| NA-0110 · Checkout and release provenance | D-0229 records the verification requirements. [PR #258](https://github.com/QuantumShieldLabs/qsl-protocol/pull/258) introduced the guides. |
+| NA-0779 · Debug logging | D-1422 records the task’s scope. The [debug-log sink tests](../../qsl/qsl-client/qsc/tests/na0779_debug_log_sink_arms.rs) exercise individual logging paths. |
+
+```sh
+git grep -n -F NA-0110 -- NEXT_ACTIONS.md DECISIONS.md TRACEABILITY.md
+git grep -n -F NA-0779 -- NEXT_ACTIONS.md DECISIONS.md TRACEABILITY.md
+```
+
+The following operator records document the project’s May 2026 maintenance work. They give historical context for decisions about backups, workflow support and CI polling.
+
+- [NA-0375 · Backup operator response](../governance/evidence/NA-0375_metadata_runtime_off_host_backup_operator_response_required_stop_await_input.md)
+- [NA-0376 · Workflow history index](../governance/evidence/NA-0376_qsl_local_ops_codex_workflow_support_history_index_plan.md)
+- [NA-0377 · Workflow support authorization](../governance/evidence/NA-0377_qsl_local_ops_codex_workflow_support_implementation_authorization.md)
+- [NA-0378 · Fast-forward guard checks](../governance/evidence/NA-0378_qsl_local_ops_qstart_qresume_fast_forward_guard_harness.md)
+- [NA-0379 · Bounded CI polling plan](../governance/evidence/NA-0379_qsl_local_ops_bounded_ci_polling_helper_implementation_authorization.md)
 
 ## Security properties have different evidence
 

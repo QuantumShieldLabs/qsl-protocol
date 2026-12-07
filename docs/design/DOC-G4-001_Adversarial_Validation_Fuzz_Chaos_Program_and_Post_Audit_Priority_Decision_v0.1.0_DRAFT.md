@@ -190,7 +190,7 @@ What that later lane must not do:
 - `NEXT_ACTIONS.md`
 - `TRACEABILITY.md`
 - `DECISIONS.md`
-- `FORMAL_VERIFICATION_PLAN.md`
+- [Formal verification plan](../test/FORMAL_VERIFICATION_PLAN.md)
 - `formal/README.md`
 - `docs/design/DOC-G5-004_Metadata_Leakage_Surface_Review_and_Logging_Contract_v0.1.0_DRAFT.md`
 - `docs/design/DOC-QSC-009_Desktop_GUI_Prototype_Boundary_v0.1.0_DRAFT.md`

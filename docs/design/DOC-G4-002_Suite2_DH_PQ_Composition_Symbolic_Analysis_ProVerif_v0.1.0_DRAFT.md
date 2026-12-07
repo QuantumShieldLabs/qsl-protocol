@@ -10,7 +10,7 @@ Purpose:
 - record, **for a future external human reviewer**, exactly what the ProVerif model of the
   Suite-2 hybrid key schedule proves, under which abstractions, and — the part that matters most
   — **what each result does NOT license**;
-- discharge `FORMAL_VERIFICATION_PLAN.md`'s standing tooling milestone ("select ProVerif vs
+- discharge the standing tooling milestone in the [formal verification plan](../test/FORMAL_VERIFICATION_PLAN.md) ("select ProVerif vs
   Tamarin and record in DECISIONS.md once chosen") with the evidence that motivated the choice;
 - state the two findings this analysis produced (ENG-0034, ENG-0035) and the one question a
   symbolic model **cannot** answer.

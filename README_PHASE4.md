@@ -1,12 +1,7 @@
-# DEPRECATED — README_PHASE4.md
+# Phase 4 quick start (archived)
 
-This file is deprecated and retained only as a compatibility stub.
+This page preserves the original address of the Phase 4 quick start.
 
-Use instead:
-- `START_HERE.md`
-- `docs/INDEX.md`
-- `NEXT_ACTIONS.md` (active work queue)
-
-Historical note:
-- This file previously provided Phase 4 quick-start guidance.
-- That guidance is historical and non-operative.
+- [Start here](START_HERE.md) to choose a reading path.
+- [Browse the documentation](docs/INDEX.md) by subject.
+- [Look up a task in the queue history](NEXT_ACTIONS.md) by its NA identifier.

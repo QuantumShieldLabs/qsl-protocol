@@ -30,7 +30,7 @@ Use this checklist for any change that affects:
 
 ## Verification gates (G4)
 - [ ] Conformance vectors/tests updated or added.
-- [ ] FORMAL_VERIFICATION_PLAN.md updated if relevant.
+- [ ] [Formal verification plan](test/FORMAL_VERIFICATION_PLAN.md) updated if relevant.
 - [ ] CI gates updated if new surfaces introduced.
 
 ## Metadata (G5)

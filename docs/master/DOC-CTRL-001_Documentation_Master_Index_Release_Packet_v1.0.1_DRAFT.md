@@ -131,15 +131,15 @@ Repo-root governance spine:
 
 Supporting repo-root items:
 
-- REPO-ROOT: CHAT_STARTER.md — Legacy chat starter (do not use; replaced by NEXT_ACTIONS.md) — Supporting — Status: Deprecated
+- [CHAT_STARTER.md](../../CHAT_STARTER.md) — Compatibility page for the [start guide](../../START_HERE.md) — Supporting — Status: Deprecated
 - ARCHIVE: docs/archive/START_HERE_2.md — Historical (superseded by START_HERE.md; intentionally non-operative) — Supporting — Status: Deprecated
 - REPO-ROOT: ALL_CHATS.md — Conversation index + starter discipline (non-authoritative) — Supporting — Status: Active
-- REPO-ROOT: CHECKLIST_PROTOCOL_CHANGE.md — Change-control checklist (supporting) — Supporting — Status: Active
 
 Developer / tooling notes (supporting):
-- REPO-ROOT: README_PHASE4.md — Local/CI quick start — Supporting — Status: Active
+- [Protocol change checklist](../CHECKLIST_PROTOCOL_CHANGE.md) — Supporting — Status: Active
+- [README_PHASE4.md](../../README_PHASE4.md) — Compatibility page for the [start guide](../../START_HERE.md) and [documentation index](../INDEX.md) — Supporting — Status: Deprecated
 - REPO-ROOT: CODEX_RULES.md — Codex-only operational guardrails — Supporting — Status: Active
-- REPO-ROOT: FORMAL_VERIFICATION_PLAN.md — Verification roadmap (G4) — Supporting — Status: Active
+- [Formal verification plan](../test/FORMAL_VERIFICATION_PLAN.md) — Verification roadmap (G4) — Supporting — Status: Active
 
 Master control docs:
 

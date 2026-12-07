@@ -9,7 +9,9 @@ name: public-ci
 on:
   push:
     branches: [ "main" ]
-  pull_request_target:
+  # The native PR check runs under GitHub's ordinary fork protections. A
+  # trusted workflow rule must anchor the workflow definition for merge.
+  pull_request:
   workflow_dispatch:
     inputs:
       pr_number:
@@ -28,23 +30,26 @@ jobs:
     name: classify-public-ci-scope
     runs-on: ubuntu-latest
     outputs:
+      gate_sha: ${{ steps.classify.outputs.gate_sha }}
+      pr_number: ${{ steps.classify.outputs.pr_number }}
+      head_sha: ${{ steps.classify.outputs.head_sha }}
       docs_only: ${{ steps.classify.outputs.docs_only }}
       workflow_security: ${{ steps.classify.outputs.workflow_security }}
       runtime_critical: ${{ steps.classify.outputs.runtime_critical }}
       scope_class: ${{ steps.classify.outputs.scope_class }}
     steps:
-      - name: Checkout workflow definition ref
-        if: github.event_name != 'push'
+      # The PR merge tree is input to the review. Only execute helpers from the
+      # protected default branch. Pin its event SHA when it is the PR base.
+      - name: Checkout gate code
         uses: actions/checkout@v5
         with:
+          ref: >-
+            ${{ github.event_name != 'pull_request' && github.sha ||
+                (github.event.pull_request.base.ref == github.event.repository.default_branch &&
+                 github.event.pull_request.base.sha) ||
+                format('refs/heads/{0}', github.event.repository.default_branch) }}
           fetch-depth: 0
           persist-credentials: false
-
-      - name: Checkout push ref
-        if: github.event_name == 'push'
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
 
       - id: classify
         name: Classify scope
@@ -53,9 +58,12 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           DISPATCH_PR_NUMBER: ${{ inputs.pr_number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PUSH_BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
+          gate_sha=$(git rev-parse --verify HEAD)
+          echo "gate_sha=$gate_sha" >> "$GITHUB_OUTPUT"
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
             paths=()
             case "${PUSH_BEFORE:-}" in
@@ -76,23 +84,27 @@ jobs:
             exit 0
           fi
 
-          if [ "$GITHUB_EVENT_NAME" = "pull_request_target" ]; then
-            pr_number="$PR_NUMBER"
-          else
-            pr_number="$DISPATCH_PR_NUMBER"
-          fi
-
-          mapfile -t paths < <(
-            python3 scripts/ci/public_safety_gate.py \
-              list-pr-files \
-              --repo "$GITHUB_REPOSITORY" \
-              --pr "$pr_number"
-          )
-
-          if [ "${#paths[@]}" -eq 0 ]; then
-            echo "ERROR: no changed paths returned for PR $pr_number"
+          case "$GITHUB_EVENT_NAME" in
+            pull_request) pr_number="$PR_NUMBER"; head_sha="$PR_HEAD_SHA" ;;
+            workflow_dispatch) pr_number="$DISPATCH_PR_NUMBER"; head_sha="$GITHUB_SHA" ;;
+            *) exit 1 ;;
+          esac
+          if ! [[ "$pr_number" =~ ^[1-9][0-9]*$ && "$head_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "ERROR: invalid PR number or head SHA" >&2
             exit 1
           fi
+          gate=(python3 scripts/ci/public_safety_gate.py)
+          pr=(--repo "$GITHUB_REPOSITORY" --pr "$pr_number")
+          "${gate[@]}" verify-pr-head "${pr[@]}" --sha "$head_sha"
+          changed_paths=$("${gate[@]}" list-pr-files "${pr[@]}")
+          if [[ -z "$changed_paths" ]]; then
+            echo "ERROR: no changed paths returned for PR $pr_number" >&2
+            exit 1
+          fi
+          mapfile -t paths <<< "$changed_paths"
+          "${gate[@]}" verify-pr-head "${pr[@]}" --sha "$head_sha"
+          echo "pr_number=$pr_number" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$head_sha" >> "$GITHUB_OUTPUT"
 
           printf 'Changed files for PR %s:\n' "$pr_number"
           printf '%s\n' "${paths[@]}"
@@ -103,36 +115,13 @@ jobs:
     needs: classify
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout workflow definition ref
-        if: github.event_name != 'push'
+      - name: Checkout classified gate revision
+        if: needs.classify.result == 'success'
         uses: actions/checkout@v5
         with:
+          ref: ${{ needs.classify.outputs.gate_sha }}
           fetch-depth: 0
           persist-credentials: false
-
-      - name: Checkout push ref
-        if: github.event_name == 'push'
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-
-      - id: pr_context
-        name: Resolve PR context
-        if: github.event_name != 'push'
-        shell: bash
-        env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          DISPATCH_PR_NUMBER: ${{ inputs.pr_number }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = "pull_request_target" ]; then
-            echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
-            echo "head_sha=$PR_HEAD_SHA" >> "$GITHUB_OUTPUT"
-          else
-            echo "pr_number=$DISPATCH_PR_NUMBER" >> "$GITHUB_OUTPUT"
-            echo "head_sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
-          fi
 
       - id: self_repair_bootstrap
         name: Detect sanctioned self-repair bootstrap PR
@@ -146,8 +135,8 @@ jobs:
           python3 scripts/ci/public_safety_gate.py \
             validate-self-repair-bootstrap-pr \
             --repo "$GITHUB_REPOSITORY" \
-            --pr "${{ steps.pr_context.outputs.pr_number }}" \
-            --sha "${{ steps.pr_context.outputs.head_sha }}" \
+            --pr "${{ needs.classify.outputs.pr_number }}" \
+            --sha "${{ needs.classify.outputs.head_sha }}" \
             --allow-missing-main-public-safety
           echo "eligible=true" >> "$GITHUB_OUTPUT"
 
@@ -175,8 +164,8 @@ jobs:
           python3 scripts/ci/public_safety_gate.py \
             verify-pr-head \
             --repo "$GITHUB_REPOSITORY" \
-            --pr "${{ steps.pr_context.outputs.pr_number }}" \
-            --sha "${{ steps.pr_context.outputs.head_sha }}"
+            --pr "${{ needs.classify.outputs.pr_number }}" \
+            --sha "${{ needs.classify.outputs.head_sha }}"
 
       - name: Set Rust toolchain (pinned)
         if: github.event_name == 'push' || ((needs.classify.outputs.runtime_critical == 'true' || needs.classify.outputs.workflow_security == 'true') && steps.self_repair_bootstrap.outputs.eligible != 'true')
@@ -204,7 +193,7 @@ jobs:
           python3 scripts/ci/public_safety_gate.py \
             write-repo-file \
             --repo "$GITHUB_REPOSITORY" \
-            --ref "${{ steps.pr_context.outputs.head_sha }}" \
+            --ref "${{ needs.classify.outputs.head_sha }}" \
             --path Cargo.lock \
             --output /tmp/pr-Cargo.lock
 
@@ -246,36 +235,13 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout workflow definition ref
-        if: github.event_name != 'push'
+      - name: Checkout classified gate revision
+        if: needs.classify.result == 'success'
         uses: actions/checkout@v5
         with:
+          ref: ${{ needs.classify.outputs.gate_sha }}
           fetch-depth: 0
           persist-credentials: false
-
-      - name: Checkout push ref
-        if: github.event_name == 'push'
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-
-      - id: pr_context
-        name: Resolve PR context
-        if: github.event_name != 'push'
-        shell: bash
-        env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          DISPATCH_PR_NUMBER: ${{ inputs.pr_number }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = "pull_request_target" ]; then
-            echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
-            echo "head_sha=$PR_HEAD_SHA" >> "$GITHUB_OUTPUT"
-          else
-            echo "pr_number=$DISPATCH_PR_NUMBER" >> "$GITHUB_OUTPUT"
-            echo "head_sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
-          fi
 
       - id: self_repair_bootstrap
         name: Detect sanctioned self-repair bootstrap PR
@@ -289,8 +255,8 @@ jobs:
           python3 scripts/ci/public_safety_gate.py \
             validate-self-repair-bootstrap-pr \
             --repo "$GITHUB_REPOSITORY" \
-            --pr "${{ steps.pr_context.outputs.pr_number }}" \
-            --sha "${{ steps.pr_context.outputs.head_sha }}"
+            --pr "${{ needs.classify.outputs.pr_number }}" \
+            --sha "${{ needs.classify.outputs.head_sha }}"
           echo "eligible=true" >> "$GITHUB_OUTPUT"
 
       - name: Require classify success
@@ -321,7 +287,7 @@ jobs:
           python3 scripts/ci/public_safety_gate.py \
             list-pr-files \
             --repo "$GITHUB_REPOSITORY" \
-            --pr "${{ steps.pr_context.outputs.pr_number }}"
+            --pr "${{ needs.classify.outputs.pr_number }}"
 
       - name: Pull request changed-content safety scan
         if: github.event_name != 'push'
@@ -333,8 +299,13 @@ jobs:
           python3 scripts/ci/public_safety_gate.py \
             scan-pr-changes \
             --repo "$GITHUB_REPOSITORY" \
-            --pr "${{ steps.pr_context.outputs.pr_number }}" \
-            --verify-sha "${{ steps.pr_context.outputs.head_sha }}"
+            --pr "${{ needs.classify.outputs.pr_number }}" \
+            --verify-sha "${{ needs.classify.outputs.head_sha }}"
+          python3 scripts/ci/public_safety_gate.py \
+            verify-pr-head \
+            --repo "$GITHUB_REPOSITORY" \
+            --pr "${{ needs.classify.outputs.pr_number }}" \
+            --sha "${{ needs.classify.outputs.head_sha }}"
 
       - name: Denylist filename scan
         if: github.event_name == 'push'
@@ -396,6 +367,7 @@ jobs:
           python3 - <<'PY'
           import pathlib
           import re
+          from scripts.ci.public_safety_gate import resolve_repo_target
 
           repo = pathlib.Path('.').resolve()
           md_files = []
@@ -418,8 +390,9 @@ jobs:
                       continue
                   if target.startswith('<') and target.endswith('>'):
                       target = target[1:-1]
-                  abs_target = (md.parent / target).resolve()
-                  if not abs_target.exists():
+                  resolved = resolve_repo_target(md.relative_to(repo).as_posix(), target)
+                  abs_target = (repo / resolved).resolve() if resolved is not None else None
+                  if abs_target is None or not abs_target.is_relative_to(repo) or not abs_target.exists():
                       missing.append((md.relative_to(repo).as_posix(), target))
 
           for src, target in missing:
@@ -483,15 +456,15 @@ jobs:
           args=()
           if [ "${{ steps.self_repair_bootstrap.outputs.eligible }}" = "true" ]; then
             args+=(
-              --allow-self-repair-bootstrap-pr "${{ steps.pr_context.outputs.pr_number }}"
-              --expected-pr-sha "${{ steps.pr_context.outputs.head_sha }}"
+              --allow-self-repair-bootstrap-pr "${{ needs.classify.outputs.pr_number }}"
+              --expected-pr-sha "${{ needs.classify.outputs.head_sha }}"
             )
           else
             args+=(
-              --allow-advisory-remediation-pr "${{ steps.pr_context.outputs.pr_number }}"
-              --allow-red-main-repair-pr "${{ steps.pr_context.outputs.pr_number }}"
-              --expected-pr-sha "${{ steps.pr_context.outputs.head_sha }}"
-              --expected-red-main-repair-sha "${{ steps.pr_context.outputs.head_sha }}"
+              --allow-advisory-remediation-pr "${{ needs.classify.outputs.pr_number }}"
+              --allow-red-main-repair-pr "${{ needs.classify.outputs.pr_number }}"
+              --expected-pr-sha "${{ needs.classify.outputs.head_sha }}"
+              --expected-red-main-repair-sha "${{ needs.classify.outputs.head_sha }}"
               --red-main-repair-profile send_commit_vault_mock_provider_retired
               --expected-main-failure-marker send_commit
               --expected-main-failure-marker vault_mock_provider_retired

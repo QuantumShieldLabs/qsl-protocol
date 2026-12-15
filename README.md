@@ -9,9 +9,9 @@ This repository contains the QSL protocol drafts, conformance vectors and Rust i
 
 ## Current work
 
-QSL is testing how its encrypted vault recovers from interrupted saves and installations. On December 6, the maintainers reported seven focused recovery cases passing on both standard and instrumented Linux builds. Whole-vault qualification and recovery through the installed desktop app remain open. [December 6 engineering entry](https://quantumshieldlabs.org/progress/roadmap/#day-2026-12-06)
+QSL is testing how the same vault reopens after an interruption. One remaining question is how to start the first identity backup safely after restarting the desktop app. Follow the [dated engineering record](https://quantumshieldlabs.org/progress/roadmap/) for the scope of each test. Full vault qualification and recovery through the installed app remain open.
 
-Once the vault, identity, session and durable-queue prerequisites are ready, the planned experiment will connect two independent QSL clients over Katzenpost and Pigeonhole. It will measure storage, device confirmation, retries and restart behavior. The combined application’s privacy properties require separate evaluation. [Technical roadmap](ROADMAP.md) · [Delivery-receipt research](https://quantumshieldlabs.org/technology/delivery-receipts/)
+Once the vault, identity, session and durable-queue prerequisites are ready, the planned experiment will connect two independent QSL clients over Katzenpost and Pigeonhole. Each client must send a synthetic message and verify the other device’s authenticated receipt. The experiment will measure storage, confirmation, retries and restart behavior in both directions. The combined application’s privacy properties require separate evaluation. [Technical roadmap](ROADMAP.md) · [Delivery-receipt research](https://quantumshieldlabs.org/technology/delivery-receipts/)
 
 ## Choose a starting point
 

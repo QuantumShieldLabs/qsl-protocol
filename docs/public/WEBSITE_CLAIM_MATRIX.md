@@ -2,11 +2,21 @@ Goals: G1, G2, G3, G4, G5
 
 Status: Supporting
 Owner: QSL governance
-Last-Updated: 2026-10-22
+Last-Updated: 2026-12-14
 Replaces: n/a
 Superseded-By: n/a
 
 # Website Claim Matrix
+
+## Public scope · December 14, 2026
+
+| Surface | What the evidence supports | Limit |
+|---|---|---|
+| [Desktop preview](https://quantumshieldlabs.org/preview/) | The approved v7 design shows one-screen setup and separate Identity and Recovery settings. | Sample data and simulated actions only. The design requires a verified identity backup before first contact. The demo omits that prompt. |
+| [Project status](https://quantumshieldlabs.org/progress/) | The public prototype supports local vault, invitation and contact workflows. | Desktop messaging, full vault qualification and first backup after reopening remain open. |
+| [Technical roadmap](https://quantumshieldlabs.org/progress/roadmap/) | The planned experiment requires confirmed sends in both directions between two independent clients over Katzenpost and Pigeonhole. | Delivery checks cannot establish traffic privacy. The combined system still needs an independent audit. |
+
+The October review and the earlier material below are historical snapshots. Keep their findings tied to the revisions they examined. See the [public evidence guide](INDEX.md) for current sources.
 
 ## Redesign review — 2026-10-22
 

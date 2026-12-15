@@ -1,5 +1,9 @@
 # Published progress archive
 
+Last-Updated: 2026-12-14
+
+For current results and open checks, see the [technical roadmap and engineering journal](https://quantumshieldlabs.org/progress/roadmap/).
+
 These dated entries record published development evidence and the limitations known at the time. They are historical snapshots, not a live task board or release certificate.
 
 ## Entries

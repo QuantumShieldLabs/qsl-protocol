@@ -1,6 +1,6 @@
 # Evidence and security status
 
-Last-Updated: 2026-12-14
+Last-Updated: 2026-12-19
 
 QSL publishes specifications, tests, analysis and known limits for review. The project remains research-stage, not independently audited and not production-ready.
 
@@ -14,7 +14,8 @@ For QSL's public design names and their technical boundaries, see the [QSL vocab
 
 | Question | Evidence route | Limit |
 |---|---|---|
-| Where can I trace a claim to the underlying work? | [Technical whitepaper](whitepaper/v1.0.1/whitepaper.md) and [claim-to-evidence register](whitepaper/v1.0.1/claim-to-evidence.md) | Public technical edition, with dated component and test revisions. |
+| Where can I trace a claim to the underlying work? | [Technical whitepaper · Edition 2.0](https://quantumshieldlabs.org/whitepaper/technical/) and [claim index](https://quantumshieldlabs.org/whitepaper/technical/#claim-index-and-citation) | Follow the section numbers to the sources and limits of each result. |
+| Where can I check an older citation? | [Archived whitepaper · Edition 1.0.1](whitepaper/v1.0.1/whitepaper.md) and [original evidence register](whitepaper/v1.0.1/claim-to-evidence.md) | The register covers the 2 December 2026 edition. |
 | What does the protocol specify? | [Canonical documents](../canonical/) | Draft normative text is not implementation evidence. |
 | What behavior do vectors cover? | [Suite-2 inputs](../../inputs/suite2/) | A defined category is not evidence that every case executed. |
 | Which claims have supporting artifacts? | [Release-readiness evidence map](RELEASE_READINESS_EVIDENCE_MAP.md) | Check the named revision, assumptions and outstanding gaps. |

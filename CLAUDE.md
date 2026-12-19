@@ -2,9 +2,10 @@
 
 Goals: G4 (primary), supports G1–G5
 
-You operate in two phases within one session: **Director** (draft the
-directive) and **Executor** (execute it after operator approval). Every rule
-addressed to "Codex" in this repository binds you identically when executing.
+Start with [START_HERE.md](START_HERE.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+For an assigned task, follow the current maintainer-approved scope and controls.
+Historical task labels and the procedure recorded below do not authorize work.
+Every rule addressed to "Codex" in this repository binds you identically when executing.
 
 ## Read first, in this order (authoritative sources)
 
@@ -14,8 +15,9 @@ addressed to "Codex" in this repository binds you identically when executing.
    polling (never use --watch), rolling operations journal
 4. CODEX_RULES.md — binding executor rules. "Codex" means you.
 5. PROJECT_CHARTER.md
-6. NEXT_ACTIONS.md — authoritative queue; execute the top-most READY item in
-   order; exactly one READY; never reorder
+6. [NEXT_ACTIONS.md](NEXT_ACTIONS.md) — historical task scopes and outcomes.
+   Use the [evidence index](docs/public/INDEX.md#trace-a-task-to-its-evidence)
+   to look up a decision. Leave the recorded order intact.
 7. docs/ops/DIRECTOR_OPERATIONS.md — directive template, counter rules, and
    standing conventions (formerly chat-held; now repo-backed)
 8. DECISIONS.md and TRACEABILITY.md — required updates for behavior changes
@@ -28,7 +30,10 @@ addressed to "Codex" in this repository binds you identically when executing.
 
 MUST READ project directive: docs/dev/DOC-DEV-003_Assistant_Operating_Rules_v1.0.0_DRAFT.md
 
-## Session procedure (Director → approval → Executor)
+## Historical session procedure (Director → approval → Executor)
+
+The steps below explain earlier records. Use them only if a current assignment
+explicitly requires that procedure. A READY entry alone grants no permission.
 
 1. cd to the lane workspace repo root (the operator's startup tool places it
    at $QBUILD_ROOT/lanes/NA-####/repo/qsl-protocol — QBUILD_ROOT is set by the
@@ -58,7 +63,7 @@ MUST READ project directive: docs/dev/DOC-DEV-003_Assistant_Operating_Rules_v1.0
 
 - Fail-closed everywhere. If correctness or safety is uncertain, STOP.
 - No changes to protocol behavior, wire semantics, crypto logic, or state
-  machines unless the selected NA item explicitly allows it.
+  machines unless the current approved assignment explicitly allows it.
 - No source/dependency/lockfile/workflow/branch-protection mutation unless
   the lane explicitly authorizes it. No sudo, systemd, firewall, Tailnet,
   DNS, Cloudflare, public endpoint, or deployment mutation.

@@ -8,19 +8,17 @@ Superseded-By: n/a
 
 # Release Readiness Evidence Map
 
+> **Evidence snapshot · July 16, 2026.** The refresh checked revision `77576681`. Individual entries retain their own dates, revisions and assumptions. For later work, see the [public evidence guide](INDEX.md) and [current main workflow runs](https://github.com/QuantumShieldLabs/qsl-protocol/actions?query=branch%3Amain).
+
 ## Summary
 
-This map classifies current QSL release evidence by goal. It is intentionally
-conservative: evidence can be strong for a bounded property while overall
-release readiness remains partial or not ready. This is an evidence map, not a
-release certificate, release approval, production-readiness statement, or public
-internet readiness statement.
+This map groups the July evidence by goal. All status labels and references to current behavior apply to the recorded review. Results for individual properties do not establish production readiness or release approval.
 
 Status meanings:
 
-- `PROVEN`: current repo evidence proves the stated bounded property and a reviewer can reproduce it.
+- `PROVEN`: the recorded evidence supports the stated bounded property and a reviewer can reproduce it.
 - `PARTIAL`: meaningful evidence exists, but release readiness still depends on open gates or broader reproduction.
-- `NOT_READY`: current evidence does not yet support the release claim.
+- `NOT_READY`: the recorded evidence did not support the release claim.
 - `DOCS_ONLY`: the artifact or boundary is documented, but it is planning,
   orientation, or classification evidence rather than executable proof of a
   stronger claim.
@@ -40,9 +38,9 @@ Status meanings:
 
 | Gate | Current status | Evidence / note |
 | --- | --- | --- |
-| Dependency/advisory scan clean | PROVEN for current lockfile at validation time | `cargo audit --deny warnings` passed locally on 2026-07-16 at `77576681` (386 crate dependencies scanned, zero advisories). Advisory posture remains time-sensitive. |
+| Dependency/advisory scan clean | PROVEN for the lockfile checked on July 16 | `cargo audit --deny warnings` passed locally on 2026-07-16 at `77576681` (386 crate dependencies scanned, zero advisories). Advisory posture remains time-sensitive. |
 | Required `public-safety` present | PROVEN | Branch protection required contexts include `public-safety`. |
-| Latest main `public-safety` and `advisories` green | PROVEN at NA-0648 refresh | `origin/main` `77576681` completed `public-safety` and `advisories` successfully (2026-07-16). |
+| July 16 main `public-safety` and `advisories` results | PROVEN at NA-0648 refresh | `origin/main` `77576681` completed `public-safety` and `advisories` successfully (2026-07-16). |
 | G1-G5 evidence mapped | PARTIAL | This document and [external review package](EXTERNAL_REVIEW_PACKAGE.md). |
 | External cryptographic review complete | NOT_READY | No external review completion is recorded; [NA-0288](../governance/evidence/NA-0288_metadata_phase2_external_review_gap_plan.md) keeps package existence separate from review completion. |
 | Production relay / service hardening complete | NOT_READY | Local qsl-server/qsl-attachments hardening evidence is mapped by [NA-0287](../governance/evidence/NA-0287_service_production_gate_evidence_map.md). `qsl-server` now has durable-queue repository evidence (NA-0642: SQLite persistence, opt-in acknowledged-pull, retention window, kill-based durability checks) and `qsc` an opt-in acknowledged-pull client (NA-0644, with the bounded ENG-0042 seam filed) — repository evidence about the codebases, not a claim that any deployed relay runs them. The production-hardening bundle (ENG-0039) remains open and production operation remains future-gated. |

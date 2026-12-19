@@ -48,14 +48,23 @@ The [audit collection](../audit/) contains review plans, intake reports and foll
 
 Use a task ID to connect its scope in [NEXT_ACTIONS.md](../../NEXT_ACTIONS.md), its decision in [DECISIONS.md](../../DECISIONS.md) and its recorded checks in [TRACEABILITY.md](../../TRACEABILITY.md). When GitHub abbreviates a large file, search all three from the root of a local checkout.
 
-| Task | Decision and evidence |
-|---|---|
-| NA-0110 · Checkout and release provenance | D-0229 records the verification requirements. [PR #258](https://github.com/QuantumShieldLabs/qsl-protocol/pull/258) introduced the guides. |
-| NA-0779 · Debug logging | D-1422 records the task’s scope. The [debug-log sink tests](../../qsl/qsl-client/qsc/tests/na0779_debug_log_sink_arms.rs) exercise individual logging paths. |
+Selected 2026 records are grouped by task. The linked reports describe the scope and limits at the time of each change.
+
+| Task | Scope | Decision | Evidence |
+|---|---|---|---|
+| NA-0110 | Checkout and release provenance | D-0229 | [PR #258](https://github.com/QuantumShieldLabs/qsl-protocol/pull/258) |
+| NA-0627 | Symbolic model and assumptions | D-1250 | [Model report](../design/DOC-G4-002_Suite2_DH_PQ_Composition_Symbolic_Analysis_ProVerif_v0.1.0_DRAFT.md) |
+| NA-0640 | Service integration test | D-1263 | [Test record](../governance/evidence/NA-0640_as_built.md) |
+| NA-0646 | Client library extraction | D-1269 | [Implementation record](../governance/evidence/NA-0646_as_built.md) |
+| NA-0648 | Reviewer documentation and dated checks | D-1271 | [July evidence map](RELEASE_READINESS_EVIDENCE_MAP.md) · [Review record](../governance/evidence/NA-0648_as_built.md) |
+| NA-0779 | Debug logging | D-1422 | [Record](../governance/evidence/NA-0779_as_built.md) · [Sink tests](../../qsl/qsl-client/qsc/tests/na0779_debug_log_sink_arms.rs) |
+| NA-0782 | Dependency and CI maintenance | D-1424 | [Change record](../governance/evidence/NA-0782_as_built.md) |
+
+To find a task outside this selection, substitute its ID below. Search for the decision ID as well when the decision appears in a separate entry.
 
 ```sh
-git grep -n -F NA-0110 -- NEXT_ACTIONS.md DECISIONS.md TRACEABILITY.md
 git grep -n -F NA-0779 -- NEXT_ACTIONS.md DECISIONS.md TRACEABILITY.md
+git grep -n -F D-1422 -- DECISIONS.md TRACEABILITY.md
 ```
 
 The following operator records document the project’s May 2026 maintenance work. They give historical context for decisions about backups, workflow support and CI polling.

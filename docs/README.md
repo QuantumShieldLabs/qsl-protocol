@@ -1,10 +1,10 @@
 # docs/ README
 
-Use `docs/INDEX.md` as the single docs front door.
+Browse the [documentation index](INDEX.md) by topic or [start here](../START_HERE.md) for reading paths and contribution guidance.
 
-If you are starting work in the repo, begin at `START_HERE.md` and then follow `NEXT_ACTIONS.md`.
+For new work, follow [CONTRIBUTING.md](../CONTRIBUTING.md). The [task history](../NEXT_ACTIONS.md) records earlier scope and outcomes. Historical queue labels do not assign work.
 
-Public/release canonical page: `docs/public/INDEX.md`
+See [evidence and security status](public/INDEX.md) for the current public review guide.
 
 Current public evidence synchronization is bounded to repository docs. It links
 QSL's goals, bounded qsc evidence, residual gaps, and review invitation without

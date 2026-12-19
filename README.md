@@ -5,7 +5,7 @@ This repository contains the QSL protocol drafts, conformance vectors and Rust i
 > [!WARNING]
 > Research stage. Not independently audited or production-ready. Do not use QSL for safety-critical communications.
 
-[Read the whitepaper](docs/public/whitepaper/v1.0.1/whitepaper.md) · [Inspect a worked test vector](inputs/suite2/vectors/qshield_suite2_mk_hybrid_vectors_v1.json) · [Follow development](https://quantumshieldlabs.org/progress/roadmap/)
+[Read the technical whitepaper · Edition 2.0](https://quantumshieldlabs.org/whitepaper/technical/) · [Inspect a worked test vector](inputs/suite2/vectors/qshield_suite2_mk_hybrid_vectors_v1.json) · [Follow development](https://quantumshieldlabs.org/progress/roadmap/)
 
 ## Current work
 
@@ -46,7 +46,9 @@ Research lineage: the drafts use *Sparse Continuous Key Agreement (SCKA)*, a ter
 
 ## Evidence and maturity
 
-The repository publishes vectors, negative-path tests and bounded formal/model work. The whitepaper’s [claim-to-evidence register](docs/public/whitepaper/v1.0.1/claim-to-evidence.md) connects its worked message key, historical CLI trial and transport proposal to their respective sources. The [release-readiness map](docs/public/RELEASE_READINESS_EVIDENCE_MAP.md) records their scope and gaps; [traceability](TRACEABILITY.md) connects requirements to artifacts.
+The repository publishes vectors, negative-path tests and bounded formal/model work. Use the [edition 2.0 claim index](https://quantumshieldlabs.org/whitepaper/technical/#claim-index-and-citation) to find the sections that explain each result, its sources and its limits. The [release-readiness map](docs/public/RELEASE_READINESS_EVIDENCE_MAP.md) records outstanding gaps. [Traceability](TRACEABILITY.md) connects requirements to artifacts.
+
+For earlier citations, see the [archived whitepaper · Edition 1.0.1](docs/public/whitepaper/v1.0.1/whitepaper.md) and its [original evidence register](docs/public/whitepaper/v1.0.1/claim-to-evidence.md).
 
 Read evidence against its named revision, configuration and assumptions. A passing test or bounded symbolic result does not establish computational composition, implementation equivalence, side-channel freedom or production safety. Historical reports are retained with their original scope.
 

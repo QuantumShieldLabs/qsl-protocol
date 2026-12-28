@@ -1818,3 +1818,10 @@ NA-0056 (public demo/client v1): apps/qsl-tui + scripts/demo + DOC-TST-RELAY-TUI
   `tests/cli_provider.rs` sends JSONL requests to two actors and checks
   the first two messages of Suite-1 and Suite-1B. The workspace lock and
   `.cargo/audit.toml` record the dependency and removal of the exception.
+
+- 2026-12-28, Goal G4. See the QSC test warning decision in DECISIONS.md.
+  Under `qsl/qsl-client/qsc/`, `src/identity/mod.rs` covers whitespace
+  padding on both tiers, `tests/na0756_two_party_invite_roundtrip.rs` keeps
+  the responder handles alive, and `tests/na0768_handshake_a1_offer.rs`
+  and `tests/na0768_invite_finish_mixed_role.rs` drop unused imports.
+  Check the test targets with `cargo check --workspace --all-targets --locked`.

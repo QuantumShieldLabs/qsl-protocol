@@ -882,7 +882,7 @@ mod na0749_fingerprint_tests {
     }
 
     #[test]
-    fn na0749_w6_g_whitespace_padding_is_accepted_on_BOTH_tiers() {
+    fn na0749_w6_g_whitespace_padding_is_accepted_on_both_tiers() {
         // The trim binds ONCE, before both tiers. Splitting the original body once lost this: a
         // padded FULL form was accepted while a padded VOICE form was refused.
         let padded_full = format!("  {SEALED_IDENTITY_FULL}  ");

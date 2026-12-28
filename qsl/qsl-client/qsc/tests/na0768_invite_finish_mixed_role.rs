@@ -41,14 +41,10 @@
 mod common;
 
 use std::fs;
-use std::io::{Read, Write};
-use std::net::{TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
-use std::thread;
-use std::time::{Duration, Instant};
+use std::sync::{Mutex, MutexGuard, OnceLock};
+use std::time::Duration;
 
 /// ⚠ **PARITY.** The production relay runs `PULL_LEASE_SECS=60`, and that is the default for every
 /// arm here. An arm that needs a lease to EXPIRE inside the test may set the short value below and

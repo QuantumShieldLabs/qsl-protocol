@@ -10,12 +10,11 @@ use rand_core::{RngCore, SeedableRng};
 use serde::{Deserialize, Serialize};
 use sha3::{Digest as Sha3Digest, Sha3_256};
 
-use ed25519_dalek::{Signer as _, SigningKey};
+use ed25519_dalek::SigningKey;
 
 use x25519_dalek::{PublicKey as X25519PublicKey, StaticSecret};
 
 use ml_dsa::signature::{Signer as _, Verifier as _};
-use ml_dsa::KeyGen as _;
 use ml_dsa::{MlDsa65, Signature as MlDsaSig, SigningKey as MlDsaSk, VerifyingKey as MlDsaVk};
 
 use ml_kem::kem::{Decapsulate as _, DecapsulationKey as MlKemDk, EncapsulationKey as MlKemEk};
@@ -1070,10 +1069,8 @@ struct MlDsaDet;
 
 impl PqSigMldsa65 for MlDsaDet {
     fn sign(&self, privk: &[u8], msg: &[u8]) -> Result<Vec<u8>, CryptoError> {
-        let enc = ml_dsa::EncodedSigningKey::<MlDsa65>::try_from(privk)
-            .map_err(|_| CryptoError::InvalidKey)?;
-        // `decode()` cannot fail once the input is the correct encoded length.
-        let sk = MlDsaSk::<MlDsa65>::decode(&enc);
+        let seed = ml_dsa::Seed::try_from(privk).map_err(|_| CryptoError::InvalidKey)?;
+        let sk = MlDsaSk::<MlDsa65>::from_seed(&seed);
         let sig = sk.sign(msg);
         let enc_sig = sig.encode();
         Ok(AsRef::<[u8]>::as_ref(&enc_sig).to_vec())
@@ -1152,10 +1149,13 @@ fn gen_static_keys(actor_name: &str, seed: &str) -> StaticKeys {
 
     // ML-DSA-65 identity signing keys
     let mut rng = ChaCha20Rng::from_seed(derive_seed32("IK_SIG_PQ", actor_name, seed));
-    let kp = MlDsa65::key_gen(&mut rng);
-    let enc_sk = kp.signing_key().encode();
-    let enc_vk = kp.verifying_key().encode();
-    let ik_sig_pq_priv = AsRef::<[u8]>::as_ref(&enc_sk).to_vec();
+    // Preserve the CI actor's original 32-byte RNG draw. Only this actor's
+    // in-memory adapter consumes the private seed. Bundle encoding is unchanged.
+    let mut ik_sig_pq_priv = vec![0u8; 32];
+    rng.fill_bytes(&mut ik_sig_pq_priv);
+    let seed_bytes = ml_dsa::Seed::try_from(ik_sig_pq_priv.as_slice()).expect("32-byte seed");
+    let signing_key = MlDsaSk::<MlDsa65>::from_seed(&seed_bytes);
+    let enc_vk = signing_key.verifying_key().encode();
     let ik_sig_pq_pub = AsRef::<[u8]>::as_ref(&enc_vk).to_vec();
 
     // X25519 signed-prekey
@@ -4362,5 +4362,47 @@ fn main() {
 
         let _ = writeln!(stdout, "{}", resp);
         let _ = stdout.flush();
+    }
+}
+
+#[cfg(test)]
+mod provider_interop {
+    use super::*;
+
+    #[test]
+    fn ci_bundle_compatibility() {
+        let keys = gen_static_keys("impl_b", "ci-default");
+        let bundle =
+            build_prekey_bundle_for(&keys, "impl_b", 1, &StdCrypto, &Ed25519Det, &MlDsaDet)
+                .unwrap();
+        let digest = StdCrypto.sha512(&bundle.bundle_tbs());
+        assert!(MlDsaDet
+            .verify(&bundle.ik_sig_pq_pub, &digest, &bundle.sig_pq)
+            .unwrap());
+        assert_eq!(
+            to_hex(&sha3_256(&bundle.ik_sig_pq_pub)),
+            "6994e5233a3ca9798f7e099171d6b3d4dce03d4330f54ccb9a27ea699827b70b"
+        );
+        assert_eq!(
+            to_hex(&sha3_256(&bundle.sig_pq)),
+            "c07a5dab9656a64020c229c774881a3e814046c91bbf7b57016c15a95b706e21"
+        );
+    }
+
+    #[test]
+    fn paired_ci_handshakes() {
+        for suite in ["Suite-1", "Suite-1B"] {
+            let mut a = Actor::new("impl_a".into(), true).unwrap();
+            let mut b = Actor::new("impl_b".into(), true).unwrap();
+            let init = a.handle_handshake_init(suite).unwrap();
+            let resp = b
+                .handle_handshake_respond(init["msg1_b64"].as_str().unwrap())
+                .unwrap();
+            a.handle_handshake_finish(
+                init["session_id"].as_str().unwrap(),
+                resp["msg2_b64"].as_str().unwrap(),
+            )
+            .unwrap();
+        }
     }
 }

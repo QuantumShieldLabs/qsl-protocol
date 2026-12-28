@@ -9,7 +9,7 @@ quantumshield_refimpl = { path = "../../refimpl/quantumshield_refimpl", features
 
 # PQC primitives (FIPS 203/204)
 ml-kem = { version = "0.2.1", features = ["deterministic"] }
-ml-dsa = { version = "0.0.4" }
+ml-dsa = { version = "=0.1.0-rc.7", features = ["zeroize"] }
 
 # Classical
 x25519-dalek = { version = "3", features = ["static_secrets"] }

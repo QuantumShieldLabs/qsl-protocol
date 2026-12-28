@@ -46116,3 +46116,11 @@ the provider inside the actor. Public bundle encoding and the JSONL
 contract stay unchanged. Cover the bundle, paired handshakes and the
 command-line exchange separately. These compatibility tests do not
 establish independent conformance.
+
+## Remove QSC test warnings without suppressing diagnostics (2026-12-28)
+
+For G4, keep diagnostics enabled and remove unused test imports. Keep the
+two in-process responder handles bound for their full scope as `_bob`.
+Dropping them at setup would change the lifetime of the test fixture.
+Use snake case for the identity padding test. Retain its assertions and
+the same acceptance criteria for both tiers.

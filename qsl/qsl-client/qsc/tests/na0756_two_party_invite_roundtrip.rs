@@ -329,7 +329,7 @@ fn na0756_z7i_a_tampered_invite_fires_the_security_tell_by_equality() {
     let root = test_root("na0756_facade_tamper");
     // ⚠ Bob FIRST: `bob_in_process` sets the process env, and it must be set before the
     // relay's runtime threads exist.
-    let bob = bob_in_process(&root);
+    let _bob = bob_in_process(&root);
 
     let relay = common::start_qsl_server(2 * 1024 * 1024, 512, None);
     let base = relay.base_url().to_string();
@@ -399,7 +399,7 @@ fn na0756_z7ii_finish_before_accept_is_not_yet_and_provisions_nothing() {
     let root = test_root("na0756_facade_notyet");
     // ⚠ Bob FIRST: `bob_in_process` sets the process env, and it must be set before the
     // relay's runtime threads exist.
-    let bob = bob_in_process(&root);
+    let _bob = bob_in_process(&root);
 
     let relay = common::start_qsl_server(2 * 1024 * 1024, 512, None);
     let base = relay.base_url().to_string();

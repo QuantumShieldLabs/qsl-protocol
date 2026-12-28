@@ -1810,3 +1810,11 @@ NA-0056 (public demo/client v1): apps/qsl-tui + scripts/demo + DOC-TST-RELAY-TUI
   the engine against RFC 8032 §7.1 test 1 and RFC 7748 §6.1, including both
   directions of agreement. Provider versions are recorded in the workspace
   and fuzz lockfiles. See the Dalek provider update in DECISIONS.md.
+
+- 2026-12-28, Goal G4. The reference actor provider alignment in DECISIONS.md
+  preserves the CI bundle and handshake interface. Under
+  `tools/actors/refimpl_actor_rs/`, `src/main.rs` checks the bundle and
+  paired handshakes in `provider_interop`. The process test in
+  `tests/cli_provider.rs` sends JSONL requests to two actors and checks
+  the first two messages of Suite-1 and Suite-1B. The workspace lock and
+  `.cargo/audit.toml` record the dependency and removal of the exception.

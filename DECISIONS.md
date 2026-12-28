@@ -46106,3 +46106,13 @@ curve25519-dalek 5.1.0. Desktop consumes the same provider repair on its
 existing engine line at `f472a072344fc59597fd9ff75d74277c2a367600`.
 The reference actor imports its ML-DSA provider's own signing traits.
 The workspace and fuzz locks also select the non-yanked pin-project-lite 0.2.19.
+
+## Reference actor provider alignment (2026-12-28)
+
+For G4, use the workspace's ml-dsa 0.1.0-rc.7 with zeroize in the Rust
+reference actor. Retire the RUSTSEC-2025-0144 exception and the 0.0.4
+dependency. Keep the deterministic CI draw and pass its 32-byte seed to
+the provider inside the actor. Public bundle encoding and the JSONL
+contract stay unchanged. Cover the bundle, paired handshakes and the
+command-line exchange separately. These compatibility tests do not
+establish independent conformance.
